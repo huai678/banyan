@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>雁雁の小さな島</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="star-bg"></div>
+
+<!-- 加载界面 -->
+<div class="loader" id="loader">
+  <div class="pixel-characters">
+    <div class="pixel-seal"><div class="p-body"></div><div class="p-eye l"></div><div class="p-eye r"></div></div>
+    <div class="pixel-dog"><div class="d-head"></div><div class="d-ear l"></div><div class="d-ear r"></div><div class="d-eye l"></div><div class="d-eye r"></div></div>
+    <div class="pixel-miffy"><div class="m-head"></div><div class="m-ear l"></div><div class="m-ear r"></div><div class="m-eye l"></div><div class="m-eye r"></div></div>
+  </div>
+  <div class="loader-bar"><div class="loader-progress" id="progress"></div></div>
+  <div class="loader-text">ただいま島をロード中…</div>
+  <div class="choice-menu" id="choiceMenu">
+    <div class="pixel-btn enter-btn" id="enterBtn">ENTER</div>
+    <div class="pixel-btn or-btn" id="orBtn">OR？</div>
+  </div>
+</div>
+
+<!-- 说明弹窗（纯图片 + 文字） -->
+<div class="guide-modal" id="guideModal">
+  <div class="guide-image-wrapper">
+    <img src="guide-bg.png" class="guide-image" id="guideImg">
+    <div class="guide-text-overlay">
+      <h3>✨ 欢迎来到雁雁の小さな島 ✨</h3>
+      <p>这是专属于我们的记忆时钟，每一段回忆都需要解锁才能开启：</p>
+      <ul>
+        <li>初始状态仅解锁「初见那天」，其余回忆处于锁定状态</li>
+        <li>点击任意锁定的时间点，即可解锁该段回忆，同时点亮时间轴</li>
+        <li>解锁后可点击查看专属文案</li>
+        <li>可拖拽时钟自由旋转，探索每一段专属记忆</li>
+      </ul>
+      <p class="guide-end">💗 愿我们的故事，在时光里永远鲜活 💗</p>
+    </div>
+  </div>
+</div>
+
+<!-- 主界面 -->
+<div class="app" id="app">
+  <div class="header">
+    <h1 class="jp-title">🦭雁雁の小さな島🍃💭</h1>
+    <h2 class="cn-title">我们的记忆时钟</h2>
+  </div>
+
+  <div class="unlock-info">已解锁记忆：<span id="unlockCount">1</span>/11</div>
+
+  <div class="circle-wrapper">
+    <div class="circle-timeline" id="circleTimeline">
+      <div class="circle-center"></div>
+      <div class="circle-ring"></div>
+
+      <div class="event-item unlocked" data-angle="0"
+           data-date="2025.07.30"
+           data-title="初见那天"
+           data-desc="故事从这天开始，@銀色海岩混凝隕星-04"
+           data-img="photo/20250730.jpg">
+        <div class="dot"></div>
+        <div class="date">2025.07.30</div>
+      </div>
+
+      <div class="event-item locked" data-angle="33"
+           data-date="2025.09.27"
+           data-title="特别的一天"
+           data-desc="私联纪念日~打这段的时候刚好弹出200天好友纪念日，可喜可贺ww"
+           data-img="photo/20250927.jpg">
+        <div class="dot"></div>
+        <div class="date">2025.09.27</div>
+      </div>
+
+      <div class="event-item locked" data-angle="66"
+           data-date="2025.09.29"
+           data-title="意外的惊喜"
+           data-desc="其实并不是敢于主动踏出关系的人，但却在生日第二天收到了好幸福的惊喜，依旧难忘之"
+           data-img="photo/20250929.jpg">
+        <div class="dot"></div>
+        <div class="date">2025.09.29</div>
+      </div>
+
+      <div class="event-item locked" data-angle="99"
+           data-date="2025.10.05"
+           data-title="一起听相距813.72公里"
+           data-desc="、我将封远雷为和雁的友情国国歌"
+           data-img="photo/20251005.jpg">
+        <div class="dot"></div>
+        <div class="date">2025.10.05</div>
+      </div>
+
+      <div class="event-item locked" data-angle="132"
+           data-date="2025.10.11"
+           data-title="小惊喜"
+           data-desc="画画天才来了，有没有人懂这个女孩把我想得有多cute？！"
+           data-img="photo/20251011.jpg">
+        <div class="dot"></div>
+        <div class="date">2025.10.11</div>
+      </div>
+
+      <div class="event-item locked" data-angle="165"
+           data-date="2025.10.31"
+           data-title="gift——"
+           data-desc="收到了完美契合心情的礼物我就酱紫念念不忘朝思暮想耿耿于怀记忆犹新。"
+           data-img="photo/20251031.jpg">
+        <div class="dot"></div>
+        <div class="date">2025.10.31</div>
+      </div>
+
+      <div class="event-item locked" data-angle="198"
+           data-date="2026.01.15"
+           data-title="农民小蓝大波浪w"
+           data-desc="冬天很冷，但和雁一起在海滩农场玩得不知天地为何物之。"
+           data-img="photo/20260115.jpg">
+        <div class="dot"></div>
+        <div class="date">2026.01.15</div>
+      </div>
+
+      <div class="event-item locked" data-angle="231"
+           data-date="2026.01.27"
+           data-title="衣柜满满"
+           data-desc="看标题即知结局，动森一半的家约莫都是被雁操持起来的，什么叫共同的母亲啊、误。"
+           data-img="photo/20260127.jpg">
+        <div class="dot"></div>
+        <div class="date">2026.01.27</div>
+      </div>
+
+      <div class="event-item locked" data-angle="264"
+           data-date="2026.02.20"
+           data-title="宝贵的瞬间"
+           data-desc="总觉得是记忆里最值得纪念的一次通话~两个人在动森玩着玩着陷入了对纸片的深重大思考……"
+           data-img="photo/20260220.jpg">
+        <div class="dot"></div>
+        <div class="date">2026.02.20</div>
+      </div>
+
+      <div class="event-item locked" data-angle="297"
+           data-date="2026.03.21"
+           data-title="春日来信"
+           data-desc="冬去春来，总我们的宝可梦终于启动，os虽然是第一次也是最后一次。"
+           data-img="photo/20260321.jpg">
+        <div class="dot"></div>
+        <div class="date">2026.03.21</div>
+      </div>
+
+      <div class="event-item locked" data-angle="330"
+           data-date="2026.04.19"
+           data-title="最后的最后！"
+           data-desc="生日快乐！！！不管今天的你是开心还是疲惫，都希望能够看到这里舒心一点幸福增加一点，以后也想继续一起玩下去走下去w"
+           data-img="photo/20260419.jpg">
+        <div class="dot"></div>
+        <div class="date">2026.04.19</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 未知页面（居中图片版） -->
+<div class="unknown-page" id="unknownPage">
+  <img src="unknown-img.png" class="unknown-center-img" id="unknownCenterImg">
+  <div class="unknown-title"><h1 class="unknown-jp">未知の場所</h1><h2 class="unknown-cn">未知之地</h2></div>
+  <div class="back-btn" id="backBtn">返回</div>
+</div>
+
+<!-- 问答弹窗 -->
+<div class="quiz-modal" id="quizModal">
+  <div class="quiz-card">
+    <span class="quiz-close">&times;</span>
+    <h3 class="quiz-title">解锁回忆✨</h3>
+    <p class="quiz-question" id="quizQuestion"></p>
+    <input type="text" class="quiz-input" id="quizInput" placeholder="请输入答案">
+    <button class="quiz-submit" id="quizSubmit">提交</button>
+    <p class="quiz-tip" id="quizTip"></p>
+  </div>
+</div>
+
+<!-- 照片弹窗 -->
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <span class="close">&times;</span>
+    <h3 id="modalTitle"></h3>
+    <p class="modal-date" id="modalDate"></p>
+    <img id="modalImg" alt="">
+    <p class="modal-desc" id="modalDesc"></p>
+  </div>
+</div>
+
+<audio id="bgm" loop>
+  <source src="bgm.mp3" type="audio/mpeg">
+
+
+<script src="script.js"></script>
+</body>
+</html>
